@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Nana ฅ^•ﻌ•^ฅ</title>
+    <style>
+        :root {
+            --bg: #fff5f7;
+            --card: rgba(255, 255, 255, 0.9);
+            --accent: #f06292;
+            --text: #7d6b6e;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--bg);
+            font-family: 'Segoe UI', sans-serif;
+            color: var(--text);
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .container {
+            background: var(--card);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(244, 143, 177, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 85%;
+            border: 2px solid #ffffff;
+            z-index: 10;
+        }
+
+        #game-area {
+            display: block;
+        }
+
+        #apology-area {
+            display: none;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .falling-heart {
+            position: fixed;
+            top: -50px;
+            cursor: pointer;
+            font-size: 30px;
+            user-select: none;
+            z-index: 5;
+            transition: transform 0.1s;
+        }
+
+        #score-display {
+            font-size: 1.2rem;
+            color: var(--accent);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        button {
+            background-color: #fce4ec;
+            color: #d81b60;
+            border: 2px solid #f8bbd0;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .kaomoji-spam {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #b08991;
+            line-height: 1.8;
+            opacity: 0.7;
+        }
+
+        .reassurance {
+            color: #d81b60;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-card">
+        <div id="game-area">
+            <span style="font-size: 2rem;">ฅ⁠^⁠•⁠ﻌ⁠•⁠^⁠ฅ</span>
+            <h2>A Gift for Nana</h2>
+            <p>Catch 10 hearts to unlock my message! 🌸</p>
+            <div id="score-display">Hearts Caught: <span id="score">0</span> / 10</div>
+        </div>
+
+        <div id="apology-area">
+            <span style="font-size: 2rem;">(⁠｡⁠･⁠ω⁠･⁠｡⁠)⁠ﾉ⁠♡</span>
+            <h1>I'm so sorry, Nana</h1>
+            <span class="reassurance">I didn't hate you, okay? ✨</span>
+            <p style="text-align: left; font-size: 0.95rem;">
+                I feel really bad for being mad and aggressive earlier. You didn't deserve that. I promise to be better and stay calm because I value you so much. 👉🏻👈🏻
+            </p>
+            
+            <button onclick="forgive()">tap this if u forgive me👉🏻👈🏻</button>
+
+            <div class="kaomoji-spam">
+                (⁠っ⁠˘̩⁠╭⁠╮⁠˘̩⁠)⁠っ (⁠｡⁠･⁠ω⁠･⁠｡⁠)⁠ﾉ⁠♡ (⁠´⁠∩⁠｡⁠•⁠ ⁠ᵕ⁠ ⁠•⁠｡⁠∩⁠`⁠) (⁠o⁠´⁠･⁠_⁠･⁠)⁠っ
+                (⁠っ⁠.⁠ ⁠~⁠ ⁠)⁠っ (⁠｡⁠ﾉ⁠ω⁠＼⁠｡⁠) (⁠๑⁠•⁠﹏⁠•⁠) (⁠´⁠；⁠ω⁠；⁠｀⁠)
+                ✧⁠◝⁠(⁠⁰⁠▿⁠⁰⁠)⁠◜⁠✧ (⁠人⁠ ⁠•⁠͈⁠ᴗ⁠•⁠͈⁠) ฅ⁠^⁠•⁠ﻌ⁠•⁠^⁠ฅ (⁠つ⁠≧⁠▽⁠≦⁠)⁠つ
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        const gameArea = document.getElementById('game-area');
+        const apologyArea = document.getElementById('apology-area');
+        const scoreText = document.getElementById('score');
+
+        function createFallingHeart() {
+            if (score >= 10) return;
+
+            const heart = document.createElement('div');
+            heart.className = 'falling-heart';
+            heart.innerHTML = '💗';
+            heart.style.left = Math.random() * 90 + 'vw';
+            
+            let duration = Math.random() * 2 + 2; 
+            heart.style.transition = `top ${duration}s linear`;
+            
+            document.body.appendChild(heart);
+
+            // Animate
+            setTimeout(() => {
+                heart.style.top = '110vh';
+            }, 100);
+
+            // Catch heart
+            heart.addEventListener('mousedown', () => {
+                score++;
+                scoreText.innerText = score;
+                heart.innerHTML = '✨';
+                setTimeout(() => heart.remove(), 200);
+                checkScore();
+            });
+            
+            // For mobile
+            heart.addEventListener('touchstart', () => {
+                score++;
+                scoreText.innerText = score;
+                heart.innerHTML = '✨';
+                setTimeout(() => heart.remove(), 200);
+                checkScore();
+            });
+
+            // Remove heart if it falls off screen
+            setTimeout(() => {
+                if(heart.parentNode) heart.remove();
+            }, duration * 1000);
+        }
+
+        function checkScore() {
+            if (score >= 10) {
+                gameArea.style.display = 'none';
+                apologyArea.style.display = 'block';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function forgive() {
+            alert("Yay! Thank you Nana! (⁠づ⁠｡⁠◕⁠‿⁠‿⁠◕⁠｡⁠)⁠づ ❤️");
+        }
+
+        // Start heart rain
+        setInterval(createFallingHeart, 800);
+    </script>
+</body>
+</html>
